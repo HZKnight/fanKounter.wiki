@@ -6,18 +6,19 @@
                                       |_|  \__,_|_| |_\/  \/\___/ \__,_|_| |_|\__\___|_|
 
  ******************************************************************************************
- History - lucliscio <lucliscio@h0model.org>, ITALY
+ History 
+ ============
+ lucliscio <lucliscio@h0model.org>, ITALY
  ******************************************************************************************
  
  01 nov 2017 - versione 5.0
- ============
+ -----------
  fanKounter:
  - è stato publicato su github 
  - è rilasciato sotto licenza GNU AFERO GENERAL PUBLIC LICENSE v3
  - il suo sviluppo è ora sviluppato da lucliscio.
 
- NOTA PER L'AGGIORNAMENTO
- ------------------------
+ ### NOTA PER L'AGGIORNAMENTO
  - sono stati corretti tutti i problemi che impedivano al contatore di funzionare con versioni 
    di PHP superiori alle 5.3
  - Tutti i testi sono stati convertiti in utf-8

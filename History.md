@@ -83,7 +83,7 @@ Le novità principali:
 
 31 ott 2003 - versione 3.6
 ------------
-- Corretto grosso bug ~del giorno 31~ nel modulo "stats.php", che causava perdite nei reports mensili, anche permanenti se nei giorni in questione avveniva un'archiviazione.
+- Corretto grosso bug _del giorno 31_ nel modulo "stats.php", che causava perdite nei reports mensili, anche permanenti se nei giorni in questione avveniva un'archiviazione.
 
 ***
 

@@ -1,5 +1,5 @@
 
-                                        __                      PHP Script    _    vs 5.0
+                                        __        HZKinght free PHP Script    _    vs 5.0
                                        / _| __ _ _ __   /\ /\___  _   _ _ __ | |_ ___ _ __
                                       | |_ / _` | '_ \ / //_/ _ \| | | | '_ \| __/ _ \ '__|
                                       |  _| (_| | | | / __ \ (_) | |_| | | | | ||  __/ |
@@ -18,7 +18,7 @@
  - è rilasciato sotto licenza GNU AFERO GENERAL PUBLIC LICENSE v3
  - il suo sviluppo è ora sviluppato da lucliscio.
 
- ### NOTA PER L'AGGIORNAMENTO
+ #### NOTA PER L'AGGIORNAMENTO
  - sono stati corretti tutti i problemi che impedivano al contatore di funzionare con versioni 
    di PHP superiori alle 5.3
  - Tutti i testi sono stati convertiti in utf-8

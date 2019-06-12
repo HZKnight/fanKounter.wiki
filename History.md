@@ -13,7 +13,7 @@
  
  01 nov 2017 - versione 5.0
  -----------
- fanKounter:
+ FanKounter:
  - è stato publicato su github 
  - è rilasciato sotto licenza GNU AFERO GENERAL PUBLIC LICENSE v3
  - il suo sviluppo è ora sviluppato da lucliscio.
@@ -26,14 +26,12 @@
 	
  
 
- 28 feb 2008
- versione 5.0
- ============
- fanKounter � rilasciato sotto licenza GNU GENERAL PUBLIC LICENSE v3.
+ 28 feb 2008 - versione 5.0
+ -----------
+ FanKounter è rilasciato sotto licenza GNU GENERAL PUBLIC LICENSE v3.
 
- NOTA PER L'AGGIORNAMENTO
- ------------------------
- Niente da fare. Nessun file di codice � cambiato.
+ #### NOTA PER L'AGGIORNAMENTO
+ Niente da fare. Nessun file di codice è cambiato.
 
 
 

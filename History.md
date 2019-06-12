@@ -1,123 +1,98 @@
-
-                                        __        HZKinght free PHP Script    _    vs 5.0
+                                        __        HZKinght free PHP Script    _    
                                        / _| __ _ _ __   /\ /\___  _   _ _ __ | |_ ___ _ __
                                       | |_ / _` | '_ \ / //_/ _ \| | | | '_ \| __/ _ \ '__|
                                       |  _| (_| | | | / __ \ (_) | |_| | | | | ||  __/ |
-                                      |_|  \__,_|_| |_\/  \/\___/ \__,_|_| |_|\__\___|_|
+                                      |_|  \__,_|_| |_\/  \/\___/ \__,_|_| |_|\__\___|_| ver. 5.0.1
 
- ******************************************************************************************
- History 
- ============
- lucliscio <lucliscio@h0model.org>, ITALY
- ******************************************************************************************
+******************************************************************************************
+lucliscio <lucliscio@h0model.org>, ITALY
+******************************************************************************************
  
- 01 nov 2017 - versione 5.0
- -----------
- FanKounter:
- - è stato publicato su github 
- - è rilasciato sotto licenza GNU AFERO GENERAL PUBLIC LICENSE v3
- - il suo sviluppo è ora sviluppato da lucliscio.
+01 nov 2017 - versione 5.0
+-----------
+fanKounter:
+- è stato publicato su github 
+- è rilasciato sotto licenza GNU AFERO GENERAL PUBLIC LICENSE v3
+- il suo sviluppo è ora sviluppato da lucliscio.
+- sono stati corretti tutti i problemi che impedivano al contatore di funzionare con versioni di PHP superiori alle 5.3
+- Tutti i testi sono stati convertiti in utf-8
+- è stato aggiunto al motore di rilevamento il supporto ai nuovi browser e os 
 
- #### NOTA PER L'AGGIORNAMENTO
- - sono stati corretti tutti i problemi che impedivano al contatore di funzionare con versioni 
-   di PHP superiori alle 5.3
- - Tutti i testi sono stati convertiti in utf-8
- - E'stato aggiunto al motore di rilevamento il supporto ai nuovi browser e os 
-	
+#### NOTA PER L'AGGIORNAMENTO
+Questa versione è perfettamente compatibile con le altre della stessa serie (fanKounter 5). Per effettuare l'aggiornamento basta semplicemente sovrascrivere i vecchi file presenti nella cartella del fanKounter.
  
+***
 
- 28 feb 2008 - versione 5.0
- -----------
- FanKounter è rilasciato sotto licenza GNU GENERAL PUBLIC LICENSE v3.
+28 feb 2008 - versione 5.0
+-----------
+fanKounter è rilasciato sotto licenza GNU GENERAL PUBLIC LICENSE v3.
 
- #### NOTA PER L'AGGIORNAMENTO
- Niente da fare. Nessun file di codice è cambiato.
+#### NOTA PER L'AGGIORNAMENTO
+Niente da fare. Nessun file di codice è cambiato.
 
+***
 
+02 nov 2004 -  versione 5.0
+-----------
+Rilasciata la nuova versione del fanKounter, completamente riscritto e migliorato in tutte le sue componenti, anche se le caratteristiche finali restano pressochè le stesse.
 
- 02 nov 2004
- versione 5.0
- ============
- Rilasciata la nuova versione del fanKounter, completamente riscritto e migliorato in tutte
- le sue componenti, anche se le caratteristiche finali restano pressoch� le stesse.
+Le novità principali:
+- i calcoli statistici ora vengono eseguiti e memorizzati direttamente dal contatore e il visualizzatore si limita a leggere questi dati dai file;
+- il contatore ora dispone di tre modalità: grafico, testo, nascosto;
+- sul contatore grafico ora appaiono sia gli accessi totali che quelli giornalieri;
+- è stato implementato il monitoraggio dei provider;
+- il visualizzatore delle statistiche è stato completamente modificato;
+- le statistiche sono state ripartite in gruppi mediante utilizzo di pannelli, in modo da rendere la consultazione dei dati veloce e mirata;
+- la visualizzazione delle statistiche ora può essere protetta da password.
 
- Le novit� principali:
- > i calcoli statistici ora vengono eseguiti e memorizzati direttamente dal contatore e il
-   visualizzatore si limita a leggere questi dati dai file;
- > il contatore ora dispone di tre modalit�: grafico, testo, nascosto;
- > sul contatore grafico ora appaiono sia gli accessi totali che quelli giornalieri;
- > � stato implementato il monitoraggio dei provider;
- > il visualizzatore delle statistiche � stato completamente modificato;
- > le statistiche sono state ripartite in gruppi mediante utilizzo di pannelli, in modo da
-   rendere la consultazione dei dati veloce e mirata;
- > la visualizzazione delle statistiche ora pu� essere protetta da password.
+#### NOTA PER L'AGGIORNAMENTO
+Questa versione non è direttamente compatibile con le versioni precedenti.
+- Per convertire i contatori dalla versione 4 alla versione 5, è possibile utilizzare il tool 'db4to5' posto nella cartella 'tool'.
+- Il fanKounter 5 non può invece gestire contatori creati da versioni del fanKounter 3 e precedenti.
 
- NOTA PER L'AGGIORNAMENTO
- ------------------------
- Questa versione non � direttamente compatibile con le versioni precedenti.
- * Per convertire i contatori dalla versione 4 alla versione 5, � possibile utilizzare il
-   tool 'db4to5' posto nella cartella 'tool'.
- * Il fanKounter 5 non pu� invece gestire contatori creati da versioni del fanKounter 3 e
-   precedenti.
+***
 
+19 ott 2004 - versione 4.1
+---------
+- Aggiunto un supporto di accesso protetto da password alle statistiche.
+- Disattivata per default la rilevazione statistica degli Stati.
+- Rimosse le chiavi duplicate dalle query dei motori di ricerca.
+- Le copie di backup ora possono essere spedite anche al proprio indirizzo email, anziché essere salvate sul server.
+- Corretto un bug sul tempo di scadenza di una visita relativo al supporto 'file-access'.
+- Ridefinite le funzioni 'array_fill' e 'file_get_contents' per compatibilità con versioni più vecchie di PHP ed usate nel modulo 'stats.inc.php'.
+- Aggiunta una verifica sull'esistenza del supporto 'bzip2' prima di procedere all'uso della funzione 'gzcompress' per la costruzione di un archivio ZIP.
+- Corretto un problema nel modulo 'counter.js.php' che in determinate situazioni, dentro pagine WEB con frames, poteva generare un errore di protezione.
+- Modificata l'immagine di base default per il contatore.
+- Rivisitati in modo non significativo ai fini del corretto funzionamento alcuni file inclusi nella distribuzione.
 
+***
 
- 19 ott 2004
- versione 4.1
- ============
- > Aggiunto un supporto di accesso protetto da password alle statistiche.
- > Disattivata per default la rilevazione statistica degli Stati.
- > Rimosse le chiavi duplicate dalle query dei motori di ricerca.
- > Le copie di backup ora possono essere spedite anche al proprio indirizzo email, anzich�
-   essere salvate sul server.
- > Corretto un bug sul tempo di scadenza di una visita relativo al supporto 'file-access'.
- > Ridefinite le funzioni 'array_fill' e 'file_get_contents' per compatibilit� con versioni
-   pi� vecchie di PHP ed usate nel modulo 'stats.inc.php'.
- > Aggiunta una verifica sull'esistenza del supporto 'bzip2' prima di procedere all'uso
-   della funzione 'gzcompress' per la costruzione di un archivio ZIP.
- > Corretto un problema nel modulo 'counter.js.php' che in determinate situazioni, dentro
-   pagine WEB con frames, poteva generare un errore di protezione.
- > Modificata l'immagine di base default per il contatore.
- > Rivisitati in modo non significativo ai fini del corretto funzionamento alcuni file
-   inclusi nella distribuzione.
+16 dic 2003 - versione 4.0
+-------------
+Rilasciata la nuova versione del fanKounter, completamente riscritto e migliorato in tutte le sue componenti. Sono state aggiunte, inoltre, molte nuove caratteristiche, alcune delle quali basate sui suggerimenti pervenuti.
 
+Le novità principali:
+- è stata data maggiore flessibilità alla configurazione dell'intero script, anche a favore di una maggiore compatibiltà verso i diversi sistemi su cui deve girare;
+- è stato aggiunto un supporto per istanziare in modo automatico un contatore;
+- è stato implementato il monitoraggio di referrers e motori di ricerca, che include il riconoscimento delle parole chiave usate da questi ultimi;
+- la rilevazione di un report è stata impostata a livello di visitatore e non di visita ed è programmabile a proprio piacimento;
+- è stato aggiunto un supporto per il backup automatico dei dati di un contatore;
+- è cambiata la licenza di questo software che ora è più rigorosa.
 
+***
 
- 16 dic 2003
- versione 4.0
- ============
- Rilasciata la nuova versione del fanKounter, completamente riscritto e migliorato in tutte
- le sue componenti. Sono state aggiunte, inoltre, molte nuove caratteristiche, alcune delle
- quali basate sui suggerimenti pervenuti.
+31 ott 2003 - versione 3.6
+------------
+- Corretto grosso bug ~del giorno 31~ nel modulo "stats.php", che causava perdite nei reports mensili, anche permanenti se nei giorni in questione avveniva un'archiviazione.
 
- Le novit� principali:
- > � stata data maggiore flessibilit� alla configurazione dell'intero script, anche a
-   favore di una maggiore compatibilt� verso i diversi sistemi su cui deve girare;
- > � stato aggiunto un supporto per istanziare in modo automatico un contatore;
- > � stato implementato il monitoraggio di referrers e motori di ricerca, che include il
-   riconoscimento delle parole chiave usate da questi ultimi;
- > la rilevazione di un report � stata impostata a livello di visitatore e non di visita
-   ed � programmabile a proprio piacimento;
- > � stato aggiunto un supporto per il backup automatico dei dati di un contatore;
- > � cambiata la licenza di questo software che ora � pi� rigorosa.
+***
 
+18 ott 2003 - versione 3.5
+------------
+- Revisione generale dello script e dei file inclusi nella distribuzione.
+- Modificato integralmente il template standard del modulo delle statistiche.
 
-
- 31 ott 2003
- versione 3.6
- ============
- > Corretto grosso bug ~del giorno 31~ nel modulo "stats.php", che causava perdite nei
-   reports mensili, anche permanenti se nei giorni in questione avveniva un'archiviazione.
-
-
-
- 18 ott 2003
- versione 3.5
- ============
- > Revisione generale dello script e dei file inclusi nella distribuzione.
- > Modificato integralmente il template standard del modulo delle statistiche.
-
-
+***
 
  27 ago 2003
  versione 3.4
@@ -214,3 +189,5 @@
  contatore di visite per pagine WEB. Caratteristiche: doppia modalit� di visualizzazione,
  grafica e testuale; personalizzabile nel layout, nell'immagine di sfondo e nel colore del
  contatore; memorizzazione di semplici reports statistici sui visitatori.
+
+***

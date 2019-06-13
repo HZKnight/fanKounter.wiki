@@ -1,0 +1,2 @@
+[![Licenza Creative Commons](https://i.creativecommons.org/l/by-sa/4.0/88x31.png)](http://creativecommons.org/licenses/by-sa/4.0/)  
+<span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">fanKounter Wiki</span> di [lucliscio](https://github.com/lucliscio/fanKounter/wiki) è distribuito con Licenza [Creative Commons Attribuzione - Condividi allo stesso modo 4.0 Internazionale](http://creativecommons.org/licenses/by-sa/4.0/).

@@ -1,6 +1,6 @@
 ![](https://github.com/lucliscio/fanKounter/blob/develop/src/img/fankounter2.0.png)  
 ******************************************************************************************
-lucliscio <lucliscio@h0model.org> - ITALY
+Manteined by lucliscio <lucliscio@h0model.org> - ITALY
 ******************************************************************************************
  
 01 nov 2017 - versione 5.0.11

@@ -1,4 +1,4 @@
-![](/src/img/fankounter2.0.png)  
+![](https://github.com/lucliscio/fanKounter/blob/develop/src/img/fankounter2.0.png)  
 ******************************************************************************************
 lucliscio <lucliscio@h0model.org> - ITALY
 ******************************************************************************************

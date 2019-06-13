@@ -5,7 +5,7 @@
                                       |_|  \__,_|_| |_\/  \/\___/ \__,_|_| |_|\__\___|_| ver. 5.0.11
 
 ******************************************************************************************
-lucliscio <lucliscio@h0model.org>, ITALY
+lucliscio <lucliscio@h0model.org> - ITALY
 ******************************************************************************************
  
 01 nov 2017 - versione 5.0.11
@@ -94,100 +94,67 @@ Le novità principali:
 
 ***
 
- 27 ago 2003
- versione 3.4
- ============
- > A causa di frequenti bugs presenti in alcune versioni di PHP, che non tollerano l'uso
-   del carattere "@" ad esempio all'interno del comando "copy()", sono stati modificati i
-   nomi di molti file inclusi nella distribuzione, dei file di configurazione e dei file
-   dei dati creati per i contatori. Sostanzialmente, � stato sostituito il carattere "@"
-   con il carattere "-", in ogni sua occorrenza all'interno dei nomi dei file.
+27 ago 2003 - versione 3.4
+-----------
+- A causa di frequenti bugs presenti in alcune versioni di PHP, che non tollerano l'uso del carattere `@` ad esempio all'interno del comando `copy()`, sono stati modificati i nomi di molti file inclusi nella distribuzione, dei file di configurazione e dei file dei dati creati per i contatori. Sostanzialmente, è stato sostituito il carattere `@` con il carattere `-`, in ogni sua occorrenza all'interno dei nomi dei file.
 
+***
 
+24 apr 2003 - versione 3.3
+-----------
+- Aggiunta la variabile `$admin_htime` nella configurazione di un contatore che consente di settare il giusto tempo locale rispetto al server in cui risiede lo script. 
+- Aggiunto un sistema automatico di avviso sugli aggiornamenti dello script, nella pagina delle statistiche.
+- Revisionati altri file inclusi nella distribuzione.
 
- 24 apr 2003
- versione 3.3
- ============
- > Aggiunta la variabile "$admin_htime" nella configurazione di un contatore che consente
-   di settare il giusto tempo locale rispetto al server in cui risiede lo script.
- > Aggiunto un sistema automatico di avviso sugli aggiornamenti dello script, nella pagina
-   delle statistiche.
- > Revisionati altri file inclusi nella distribuzione.
+***
 
+10 apr 2003 - versione 3.2
+-----------
+- Inserito un selettore rapido nella pagina delle statistiche per accedere velocemente ai report statistici degli altri contatori.
+- Aggiunta la variabile `$restrict_view` nella configurazione di un contatore che consente di limitare il numero di voci da stampare nei reports per alcune tabelle che potrebbero avere un numero elevato di righe.
+- Revisionati in modo non significativo ai fini del corretto funzionamento molti file inclusi nella distribuzione.
 
+***
 
- 10 apr 2003
- versione 3.2
- ============
- > Inserito un selettore rapido nella pagina delle statistiche per accedere velocemente ai
-   report statistici degli altri contatori.
- > Aggiunta la variabile "$restrict_view" nella configurazione di un contatore che consente
-   di limitare il numero di voci da stampare nei reports per alcune tabelle che potrebbero
-   avere un numero elevato di righe.
- > Revisionati in modo non significativo ai fini del corretto funzionamento molti file
-   inclusi nella distribuzione.
+06 apr 2003 - versione 3.1
+------------
+- Apportate piccole revisioni al modulo delle statistiche non significative ai fini del corretto funzionamento dello script.
+- Apportate piccole revisioni al modulo motore per fornire maggiore robustezza nella memorizzazione dei reports.
+- Revisionati altri file inclusi nella distribuzione compreso il "readme.txt".
 
+***
 
+24 gen 2003 - versione 3.0
+------------
+- Aggiunta la modalità nascosta (hidden) per il contatore.
+- Aggiunta la modalità test (test) per fornire un supporto di debug e rilevare facilmente problemi nell'installazione di un nuovo contatore.
+- Rimossa la modalità solo testo (text) per il contatore.
+- Aggiunta la variabile `$pad_char` nella configurazione del contatore che permette di scegliere il carattere di riempimento per le cifre vuote nella stampa del numero di visite.
+- Aggiunta la variabile `$ignore_ip` nella configurazione del contatore che permette di escludere dalle operazioni eseguite dello script chiamate fatte da alcuni IP.
+- Aggiunta la variabile `$unique_mtime` nella configurazione del contatore che permette di escludere dalle statistice le impressions non ritenute accessi unici.
+- Modificato il dominio della variabile `$align_box` che ora può assumere anche valori numerici `("H" => offsetX, "V" => offsetY)`.
+- Modificato integralmente il modulo dei report statistici (stats.php) che ora visualizza statistiche complete ed elaborate sugli accessi e sui visitatori ed è inoltre dotato di un efficiente sistema per archiviare periodicamente i reports alleggerendo così la fase di calcolo e riducendo in maniera significativa lo spazio fisico occupato.
 
- 06 apr 2003
- versione 3.1
- ============
- > Apportate piccole revisioni al modulo delle statistiche non significative ai fini del
-   corretto funzionamento dello script.
- > Apportate piccole revisioni al modulo motore per fornire maggiore robustezza nella
-   memorizzazione dei reports.
- > Revisionati altri file inclusi nella distribuzione compreso il "readme.txt".
+***
 
+18 ott 2002 - versione 2.1
+------------
+- Migliorata la modalità di visualizzazione per il contatore solo testo.
 
+***
 
- 24 gen 2003
- versione 3.0
- ============
- > Aggiunta la modalit� nascosta (hidden) per il contatore.
- > Aggiunta la modalit� test (test) per fornire un supporto di debug e rilevare facilmente
-   problemi nell'installazione di un nuovo contatore.
- > Rimossa la modalit� solo testo (text) per il contatore.
- > Aggiunta la variabile "$pad_char" nella configurazione del contatore che permette di
-   scegliere il carattere di riempimento per le cifre vuote nella stampa del numero di
-   visite.
- > Aggiunta la variabile "$ignore_ip" nella configurazione del contatore che permette di
-   escludere dalle operazioni eseguite dello script chiamate fatte da alcuni IP.
- > Aggiunta la variabile "$unique_mtime" nella configurazione del contatore che permette di
-   escludere dalle statistice le impressions non ritenute accessi unici.
- > Modificato il dominio della variabile "$align_box" che ora pu� assumere anche valori
-   numerici ("H" => offsetX, "V" => offsetY).
- > Modificato integralmente il modulo dei report statistici (stats.php) che ora visualizza
-   statistiche complete ed elaborate sugli accessi e sui visitatori ed � inoltre dotato di
-   un efficiente sistema per archiviare periodicamente i reports alleggerendo cos� la fase
-   di calcolo e riducendo in maniera significativa lo spazio fisico occupato.
+16 ott 2002 - versione 2.0
+------------
+- Aggiunto supporto per gestire multiple istanze di contatori.
+- Aggiunto supporto per diversi tipi di file/immagine: GIP, JPG, PNG, BMP.
+- Aggiunta la possibilità di inserire il contatore dentro l'immagine in 9 posizioni diverse.
+- Aggiunta l'opzione per impostare il testo del contatore in 5 grandezze differenti.
+- Aggiunta l'opzione per rendere il box del contatore trasparente.
 
+***
 
-
- 18 ott 2002
- versione 2.1
- ============
- > Migliorata la modalit� di visualizzazione per il contatore solo testo.
-
-
-
- 16 ott 2002
- versione 2.0
- ============
- > Aggiunto supporto per gestire multiple istanze di contatori.
- > Aggiunto supporto per diversi tipi di file/immagine: GIP, JPG, PNG, BMP.
- > Aggiunta la possibilit� di inserire il contatore dentro l'immagine in 9 posizioni
-   diverse.
- > Aggiunta l'opzione per impostare il testo del contatore in 5 grandezze differenti.
- > Aggiunta l'opzione per rendere il box del contatore trasparente.
-
-
-
- 10 ott 2002
- versione 1.0
- ============
- Rilasciata la prima versione di fanKounter, script in PHP per creare e gestire un
- contatore di visite per pagine WEB. Caratteristiche: doppia modalit� di visualizzazione,
- grafica e testuale; personalizzabile nel layout, nell'immagine di sfondo e nel colore del
- contatore; memorizzazione di semplici reports statistici sui visitatori.
+10 ott 2002 - versione 1.0
+------------
+Rilasciata la prima versione di fanKounter, script in PHP per creare e gestire un contatore di visite per pagine WEB. Caratteristiche: doppia modalità di visualizzazione, grafica e testuale; personalizzabile nel layout, nell'immagine di sfondo e nel colore del contatore; memorizzazione di semplici reports statistici sui visitatori.
 
 ***

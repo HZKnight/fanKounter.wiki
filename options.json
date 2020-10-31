@@ -10,7 +10,8 @@
       "Home.md",
       "Licence.md",
       "History.md",
-      "FAQ.md"
+      "FAQ.md",
+      null
     ]
   },
   "separator": "-",

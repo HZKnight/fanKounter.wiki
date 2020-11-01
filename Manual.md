@@ -225,3 +225,32 @@ I parametri per lo script 'counter.js.php' sono 2:
 ***
 
 
+Visualizzazione delle statistiche
+---------------------------------
+Lo script 'stats.php', incluso nella distribuzione, provvede alla visualizzazione delle statistiche raccolte per un contatore, avvalendosi anche di semplici grafici. Da questo modulo potranno leggersi interessanti report statistici di vario genere.
+
+Per accedere alle statistiche di un contatore basta navigare al seguente indirizzo:
+
+```
+http://...../fkounter5/stats.php?id=test1
+```
+
+dove a "test1", parametro opzionale, va sostituito l'identificatore del contatore.
+
+
+Crediti e contatti
+------------------------------------------------------------------------------------------
+Il fanKounter è stato ideato e programmato da *fanatiko*. Oggi il suo sviluppo è affidato a *lucliscio* che puoi contattarlo all'indirizzo email: <lucliscio@h0model.org>.
+Il sito ufficiale del fanKounter è: https://fankounter.hzknignt.org
+
+### Risorse
+ * https://www.php.net ................................ homepage ufficiale del progetto PHP
+ * https://libgd.github.io ............................ homepage delle librerie grafiche GD
+ * https://www.php.net/manual/en/book.image ........... Uso delle librerie grafiche GD con PHP 
+ * https://browscap.org ............................... 'browscap.ini', per il riconoscimento di browser ed OS
+ * https://github.com/bestiejs/platform.js ............ homepage ufficiale di Platform.js per il riconoscimento di browser ed OS 
+
+### Special thanx to... 
+ * *fanatiko* ideatore e sviluppatore originale di fanKounter
+ * Tutti coloro che segnalano problemi e malfunzionamenti o danno suggerimenti.
+

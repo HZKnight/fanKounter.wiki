@@ -18,7 +18,7 @@ Requisiti per il funzionamento
 ------------------------------
 Lo script non dovrebbe aver bisogno di requisiti HW/SW specifici, anche se i test sono stati effettuati su un numero limitato di sistemi.
 
-| Requisito             | Versione                         |
+| Requisiti             | Versione                         |
 | --------------------- | -------------------------------- |
 | **Sistema Operativo** | qualunque                        |
 | **Server HTTP**       | qualunque                        |

@@ -16,13 +16,16 @@ Lo script non necessita di database, ma memorizza i dati in file, in maniera eff
 
 Requisiti per il funzionamento                                                          
 ------------------------------
- Lo script non dovrebbe aver bisogno di requisiti HW/SW specifici, anche se i test sono stati effettuati su un numero limitato di sistemi.
+Lo script non dovrebbe aver bisogno di requisiti HW/SW specifici, anche se i test sono stati effettuati su un numero limitato di sistemi.
 
- * Sistema Operativo: qualunque
- * Server HTTP: qualunque
- * PHP: versione 5.3.0 o successiva (testato fino a PHP 7.4)
- * libreria GD (opzionale): versione 2.0 o successiva
+| Requisito             | Versione                         |
+| --------------------- | -------------------------------- |
+| **Sistema Operativo** | qualunque                        |
+| **Server HTTP**       | qualunque                        |
+| **PHP**               | >=5.3.0 (testato fino a PHP 7.4) |
+| **libreria GD***      | >=2.0                            | 
 
+*_la libreria GD è opzionale se non si intende utilizzare il contatore grafico_
 
 
 File inclusi nella distribuzione                                                       
@@ -244,11 +247,13 @@ Il fanKounter è stato ideato e programmato da *fanatiko*. Oggi il suo sviluppo 
 Il sito ufficiale del fanKounter è: https://fankounter.hzknignt.org
 
 ### Risorse
- * https://www.php.net ................................ homepage ufficiale del progetto PHP
- * https://libgd.github.io ............................ homepage delle librerie grafiche GD
- * https://www.php.net/manual/en/book.image ........... Uso delle librerie grafiche GD con PHP 
- * https://browscap.org ............................... 'browscap.ini', per il riconoscimento di browser ed OS
- * https://github.com/bestiejs/platform.js ............ homepage ufficiale di Platform.js per il riconoscimento di browser ed OS 
+| Url                                      | Descrizione                                                              | 
+| ---------------------------------------- |--------------------------------------------------------------------------| 
+| https://www.php.net                      | homepage ufficiale del progetto PHP                                      |
+| https://libgd.github.io                  | homepage delle librerie grafiche GD                                      |
+| https://www.php.net/manual/en/book.image | Uso delle librerie grafiche GD con PHP                                   | 
+| https://browscap.org                     | '_browscap.ini_', per il riconoscimento di browser ed OS                 |
+| https://github.com/bestiejs/platform.js  | homepage ufficiale di Platform.js per il riconoscimento di browser ed OS |
 
 ### Special thanx to... 
  * *fanatiko* ideatore e sviluppatore originale di fanKounter

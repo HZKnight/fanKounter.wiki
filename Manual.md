@@ -188,3 +188,40 @@ Se uguale a TRUE, i dati statistici saranno visualizzabili solo previa identific
 Imposta il limite massimo di righe per le tabelle con un elevato numero di entrate. Verrà poi aggiunta un'ultima riga riepilogativa il cui valore sarà la somma delle righe escluse nella stampa. Normalmente 15.
 
 Questa variabile ha effetto solamente nella fase di stampa delle statistiche.
+
+ 
+Inserimento di un contatore in una pagina web
+---------------------------------------------
+Per monitorare gli accessi ad una pagina WEB, che sia posta in qualsiasi locazione in rete e che sia scritta in qualsiasi linguaggio (HTML, PHP, etc), è sufficiente includere, da qualche parte nella stessa, il codice JavaScript auto-generato da '_counter.js.php_'.
+
+I parametri per lo script 'counter.js.php' sono 2:
+
+* id     obbligatorio, uguale all'identificatore dell'istanza di contatore da usare;
+* mode   opzionale, uguale a "graphic" (default), "text" (testo) o "hidden" (nascosto).
+
+
+***
+#### Esempi
+```html
+<!-- Il seguente esempio visualizza il contatore "test1" in modalità grafica -->
+<script 
+  type="text/javascript" language="javascript" 
+  src="fkounter5/counter.js.php?id=test1">
+</script>
+
+<!-- Il seguente esempio visualizza il contatore "test1" in modalità testo -->
+<script 
+  type="text/javascript" language="javascript" 
+  src="fkounter5/counter.js.php?id=test1&mode=text">
+</script>
+
+
+<!-- Il seguente esempio nasconde nella pagina il contatore "test1" -->
+<script 
+  type="text/javascript" language="javascript" 
+  src="fkounter5/counter.js.php?id=test1&mode=hidden">
+</script>
+```
+***
+
+

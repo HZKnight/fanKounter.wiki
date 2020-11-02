@@ -259,3 +259,127 @@ Il sito ufficiale del fanKounter è: https://fankounter.hzknignt.org
  * *fanatiko* ideatore e sviluppatore originale di fanKounter
  * Tutti coloro che segnalano problemi e malfunzionamenti o danno suggerimenti.
 
+A1 - Impostazioni avanzate
+--------------------------
+In questo paragrafo sono trattati argomenti che riguardano la configurazione avanzata del fanKounter e argomenti per approfondire alcune caratteristiche dello script.
+
+
+### Creazione automatica dei contatori
+In alternativa all'installazione manuale di ogni singolo contatore, è possibile attivare un meccanismo automatico di istanziamenti. In altre parole, ogni qualvolta occorra servirsi di un nuovo contatore, non dovremo far altro che includerlo nella nostra pagina WEB, come descritto nel paragrafo 6 (INSERIMENTO DI UN CONTATORE IN UNA PAGINA WEB), senza preoccuparci di creare un file di configurazione per esso: questo lavoro lo farà per noi il fanKounter.
+
+Per attivare questa funzionalità occorre aprire con un editor di testi il file di nome '_cnf.inc.php_' ed impostare:
+
+* la configurazione default per un contatore in base alle proprie preferenze, sulla quale si baserà la configurazione di ogni nuovo contatore creato;
+* la costante '_MAKE_PATHS_', che deve contenere un elenco di paths assoluti, separati da una virgola, da cui autorizzare richieste di istanziamenti di nuovi contatori.
+
+***
+#### Esempio
+
+```php
+define( "MAKE_PATHS" , "http://www.miosito.it,http://www.altrosito.it/path1" );
+```
+ * una richiesta da "http://www.miosito.it/MiaPagina.html"               è lecita
+ * una richiesta da "http://www.miosito.it/path/MiaPagina.html"          è lecita
+ * una richiesta da "http://www.altrosito.it/MiaPagina.html"         NON è lecita
+ * una richiesta da "http://www.altrosito.it/path1/MiaPagina.html"       è lecita
+ * una richiesta da "http://www.altrosito.it/path2/MiaPagina.html"   NON è lecita
+
+_NOTA: solo per le richieste ritenute *lecite* verrà istanziato un nuovo contatore._
+***
+Ogni URL verrà normalizzato per il confronto, come da paragrafo A3 (NORMALIZZAZIONE DI UN URL).
+
+
+### Programmazione della rilevazione dei reports
+Il fanKounter è molto flessibile dal punto di vista della programmazione della rilevazione dei reports.
+Le variabili, proprie di ciascun contatore, che permettono di configurare questo aspetto sono le tre seguenti:
+
+ * _$cnf__mtime_unique_accs_  : INTEGER
+ * _$cnf__expire_on_midnight_ : BOOLEAN
+ * _$cnf__count_per_pages_    : BOOLEAN
+
+Si rimanda al paragrafo 5 (CONFIGURAZIONE DI UN CONTATORE) per il loro significato.
+
+Quando si inserisce un'istanza di contatore su più pagine WEB, i reports saranno globali, ma comunque sarà possibile leggere il numero degli accessi totali che ha avuto ognuna. In questa ipotesi, supposto che una stessa istanza di contatore sia presente su ogni pagina del nostro sito, impostando la variabile '_$cnf__count_per_pages_' al valore TRUE potremo conoscere quali sono le pagine di *accesso* al sito più accreditate e nel frattempo rilevare gli accessi per visitatore (del sito, vale a dire di almeno una pagina del sito, quella di entrata).
+
+***
+#### Esempio
+```php
+// se questa istanza di contatore è presente in tutte le pagine del nostro sito
+// rileva una sola visita per ogni visitatore del sito nell'arco di mezz'ora
+// e sapremo quali sono le pagine di accesso al sito più accreditate
+
+$cnf__mtime_unique_accs  = 30;
+$cnf__expire_on_midnight = FALSE;
+$cnf__count_per_pages    = TRUE;
+``` 
+***
+Solitamente è consigliabile inserire un'istanza di contatore diversa per ogni pagina WEB, così da ottenere reports statistici mirati. Il lavoro è reso estremamente semplice dalla funzione di auto-istanziamento, trattato nel paragrafo precedente. In questa ipotesi, la variabile '_$cnf__count_per_pages_' non ha più senso.
+
+***
+#### Esempi
+```php
+// rileva una sola visita per ogni visitatore nell'arco di un'ora
+$cnf__mtime_unique_accs  = 60;
+$cnf__expire_on_midnight = FALSE;
+$cnf__count_per_pages    = FALSE;
+
+// rileva i visitatori al giorno
+$cnf__mtime_unique_accs  = 1440;   // 24 * 60 mins
+$cnf__expire_on_midnight = TRUE;
+$cnf__count_per_pages    = FALSE;
+
+// rileva tutte le visite senza distinguere tra visitatori e visite
+$cnf__mtime_unique_accs  = 0;
+$cnf__expire_on_midnight = FALSE;
+$cnf__count_per_pages    = FALSE;
+```
+***
+Si consiglia di non modificare, col tempo, il metodo di rilevazione per un contatore dopo l'installazione, così che le statistiche possano essere sempre coerenti.
+
+
+### Convalidare le chiamate al contatore
+Questa funzione, attivabile dalla variabile '_$cnf__licit_domains_list_' a livello di ogni singolo contatore, permette di riconoscere chiamate lecite da chiamate falsate.
+
+Prima di decidere se o no attivarla, è bene valutare i pro e i contro.
+
+ * _**Pro**_: Non permette, ad esempio, che qualcuno sistemi impropriamente un nostro contatore sul suo sito. Le chiamate al contatore da altre locazioni non lo farebbero incrementare.
+ * _**Contro**_: Alcuni browser, come ad esempio Opera, danno la possibilità di disabilitare il referrer logging. In base a questa impostazione, un visitatore che accede al nostro sito non verrebbe rilevato.
+
+### Impostare una password
+Per ragioni di sicurezza, la password in un file di configurazione non va inserita in chiaro, ma come risultato della funzione "md5".
+
+Così, la password va memorizzata nel modo seguente:
+```php
+$cnf__userpass = "21232f297a57a5a743894a0e4a801fc3";
+```
+perché ovviamente risulta che:
+```php
+md5("admin") = 21232f297a57a5a743894a0e4a801fc3
+```
+Per impostare una nuova password, sia questa "lucertola", basta creare ed eseguire un semplice script in PHP contenente la seguente riga:
+```php
+<?php echo md5("lucertola"); ?>
+```
+Il risultato che si otterrà andrà sostituito al valore di '_$cnf__userpass_'.
+
+### Eliminazione automatica di dati obsoleti
+Il fanKounter elimina periodicamente dal database alcuni dati obsoleti e con pochi hits, quali chiavi di ricerca, referrer che forse non esistono più o non linkano più il nostro sito, etc. Tuttavia, i punti di questi non vengono perduti, ma vengono sommati in una apposita voce riepilogativa. Così facendo, periodicamente si sfoltisce il database.
+
+Le variabili che programmano questo aspetto, inserite nel file '_cnf.inc.php_', sono le seguenti:
+
+```php
+define( "CUTTIME" , 60*60*24*180 );   // funzione attivata ogni 6 mesi
+define( "CUTSIZE" , 150 );            // limita le strutture dati alle prime 150 voci
+```
+
+### Supporto alla multiutenza
+Il fanKounter attualmente non prevede la modalità multiutente e tutti i contatori creati appartengono all'utente che li amministra.
+
+Tuttavia, sono state previste alcune variabili proprie di ogni istanza di contatore che possono tornar utili se si volesse sviluppare il fanKounter per un utilizzo simile.
+
+```php
+$cnf__username = "admin";
+$cnf__usermail = "user@email.com";
+$cnf__userpass = md5("admin");
+```
+Allo stato attuale, solo la variabile '_$cnf__userpass_' viene utilizzata dal fanKounter per limitare l'accesso alle statistiche di un contatore.

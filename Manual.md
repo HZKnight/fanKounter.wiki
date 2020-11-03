@@ -383,3 +383,29 @@ $cnf__usermail = "user@email.com";
 $cnf__userpass = md5("admin");
 ```
 Allo stato attuale, solo la variabile '_$cnf__userpass_' viene utilizzata dal fanKounter per limitare l'accesso alle statistiche di un contatore.
+
+
+A2 - Dettagli tecnici
+---------------------
+Il fanKounter memorizza i dati statistici di un contatore in un file ben strutturato e conforme a PHP. I vantaggi principali che ne conseguono sono due: un file di dati non tende a crescere in termini di dimensioni col tempo, ma resta pressochè costante; per acquisire i dati non occorrono cicli di lettura e rielaborazioni, ma basta un'inclusione nello stile PHP.
+
+La creazione di un file di dati in formato PHP è immune da errori, grazie a degli accorgimenti adottati che vengono riassunti nel seguente algoritmo:
+
+```
+  - inizio esecuzione -
+  1 se esiste un backup del database,
+    sostituiscilo al database originale // exit() in caso di errore
+    e cancellalo
+  2 carica il database nello script
+  3 aggiorna i dati statistici sulla base dei precedenti dati
+  4 effettua un backup del database // exit() in caso di errore
+  5 crea un database aggiornato e sostituiscilo al precedente // exit() in caso di errore
+  6 ricarica il database nello script // exit() in caso di errore
+  7 cancella il backup del database
+  - fine esecuzione -
+```
+
+Lo script è provvisto di una libreria di funzioni sui file che garantiscono che le operazioni di copia, cancellazione, etc o si compiano (sicuramente) correttamente o provochino l'interruzione immediata dell'esecuzione dell'intero script. In questo modo, l'algoritmo precedente diventa sicuro.
+
+Altra caratteristica importante del fanKounter è l'auto controllo che tiene sulla crescita delle strutture dati che col tempo possono eccedere in numero di elementi. Si pensi, ad esempio, ai referrer: un sito molto popolare può essere linkato da centinaia di altri siti. Può capitare, tuttavia, che alcuni di questi abbiano successivamente rimosso il link ed i loro hits non abbiano più modo di crescere col tempo, sprofondando tra le ultime posizioni *in eterno*. Così, periodicamente il fanKounter rimuove i dati con queste caratteristiche e riassume i loro hits in una voce riepilogativa creata per lo scopo.
+

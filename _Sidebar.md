@@ -5,7 +5,6 @@
   * [History](./History)
   * [FAQ](./FAQ)
   * [User manual](./User-manual)
-  * User manual
     * [Informazioni sullo script](./User-manual-_-Informazioni-sullo-script)
 
 

@@ -15,7 +15,7 @@
       "User-manual-_-Informazioni-sullo-script.md"
     ]
   },
-  "separator": "_",
+  "separator": "-_-",
   "linkTemplate": "./%s",
   "menuFile": "_Sidebar.md",
   "multilang": false,

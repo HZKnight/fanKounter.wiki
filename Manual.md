@@ -409,3 +409,79 @@ Lo script è provvisto di una libreria di funzioni sui file che garantiscono che
 
 Altra caratteristica importante del fanKounter è l'auto controllo che tiene sulla crescita delle strutture dati che col tempo possono eccedere in numero di elementi. Si pensi, ad esempio, ai referrer: un sito molto popolare può essere linkato da centinaia di altri siti. Può capitare, tuttavia, che alcuni di questi abbiano successivamente rimosso il link ed i loro hits non abbiano più modo di crescere col tempo, sprofondando tra le ultime posizioni *in eterno*. Così, periodicamente il fanKounter rimuove i dati con queste caratteristiche e riassume i loro hits in una voce riepilogativa creata per lo scopo.
 
+
+A3 - Normalizzazione di un url
+------------------------------
+Ogni URL viene normalizzato ad una forma canonica, eliminando inoltre l'informazione ritenuta non utile. Cosè, due URL apparentemente differenti vengono riconosciuti uguali, mediante confronto stringa a stringa, quando questi rappresentino lo stesso indirizzo WEB.
+
+Nelle variabili di configurazione di un contatore è consigliabile inserire URL in forma normalizzata, ma non è obbligatorio. Non tralasciare comunque mai il protocollo "_http://_" o "_https://_" per i siti con connesione sicura.
+
+Volendo formalizzare, un generico indirizzo WEB rispetta questa sintassi:
+
+```
+URL      ::= http://DOMAIN[PORT][PATH][FILE[PARAMS]]
+DOMAIN   ::= ((www.|(Alias.)*)DomainName.Extension|IpAddress)
+PORT     ::= :PortNumber
+PATH     ::= (/PathName)*
+FILE     ::= /FileName.Extension
+PARAMS   ::= ?ParamName=Value(&ParamName=Value)*
+```
+dove
+```
+[ELEM]          è un elemento opzionale;
+(Elem1|Elem2)   vale "Elem1" oppure "Elem2";
+(Elem)*         è nullo oppure vale "Elem" ripetuto una o più volte.
+```
+La normalizzazione di un URL si basa, fondamentalmente, su questi passi:
+
+1. i caratteri maiuscoli di DOMAIN vengono ridotti in minuscolo;
+2. se DOMAIN è sia privo di "www." che di un Alias, viene prefissato con "www.";
+3. PORT, quando presente, viene eliminato se PortNumber è uguale a "80";
+4. tutta la parte PARAMS viene cancellata;
+5. FILE viene cancellato se FileName è uguale ad "index";
+6. se un PathName è nullo o uguale a ".", "/PathName" viene cancellato;
+7. se un PathName è uguale a "..", "/PathName" e "/PathName" genitore vengono cancellati.
+
+***
+### Esempi
+
+```
+  http://MioSito.it:80/Path/index.htm?id=15       equivale a...
+  http://miosito.it:80/Path/index.htm?id=15       equivale a...
+  http://www.miosito.it:80/Path/index.htm?id=15   equivale a...
+  http://www.miosito.it/Path/index.htm?id=15      equivale a...
+  http://www.miosito.it/Path/index.htm            equivale a...
+  http://www.miosito.it/Path/                     equivale a...
+  http://www.miosito.it/Path
+
+  http://www.AltroSito.com/Path/../Pagina.htm?param=ciao   equivale a...
+  http://www.altrosito.com/Path/../Pagina.htm?param=ciao   equivale a...
+  http://www.altrosito.com/Path/../Pagina.htm              equivale a...
+  http://www.altrosito.com/Pagina.htm
+```
+***
+Quando si inserisce un URL nelle variabili di configirazione, quali '_MAKE_PATHS_' e '_$cnf__licit_domains_list_', è sufficiente inserire solo una delle forme equivalenti, possibilmente quella normalizzata.
+
+***
+#### Esempio
+```php
+  // cinque espressioni equivalenti, di cui tutte tranne la prima sono superflue
+
+  $cnf__licit_domains_list = array(
+   "http://www.miosito.it/news",                   // questa è ok
+   "http://miosito.it/news",                       // questa è superflua
+   "http://www.miosito.it/news/",                  // questa è superflua
+   "http://www.miosito.it/news/index.php",         // questa è superflua
+   "http://www.miosito.it/news/index.php?page=1"   // questa è superflua
+  );
+```
+***
+C'è da notare che alcuni siti caricano tutte le pagine avvalendosi di un unico modulo speciale che fa le veci di loader, utilizzando un parametro di pagina. In questi casi, purtroppo, si perderà il riferimento alla pagina, come mostra quest'ultimo esempio di normalizzazione.
+
+***
+#### Esempio
+```
+  http://www.ulterioresito.net/module.php?page=4    equivale a...
+  http://www.ulterioresito.net/module.php
+```
+***

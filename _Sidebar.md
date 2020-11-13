@@ -6,6 +6,7 @@
   * [FAQ](./FAQ)
   * [User manual](./User-manual)
     * [Informazioni sullo script](./User-manual-_-Informazioni-sullo-script)
+    * [File inclusi nella distribuzione](./User-manual-_-File-inclusi-nella-distribuzione)
     * [Requisiti per il funzionamento](./User-manual-_-Requisiti-per-il-funzionamento)
 
 

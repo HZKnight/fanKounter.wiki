@@ -6,7 +6,10 @@
   * [FAQ](./FAQ)
   * [User manual](./User-manual)
     * [Informazioni sullo script](./User-manual-_-Informazioni-sullo-script)
+    * [Configurazione di un contatore](./User-manual-_-Configurazione-di-un-contatore)
     * [File inclusi nella distribuzione](./User-manual-_-File-inclusi-nella-distribuzione)
+    * [Inserimento di un contatore in una pagina web](./User-manual-_-Inserimento-di-un-contatore-in-una-pagina-web)
+    * [Installazione di un contatore](./User-manual-_-Installazione-di-un-contatore)
     * [Requisiti per il funzionamento](./User-manual-_-Requisiti-per-il-funzionamento)
 
 
